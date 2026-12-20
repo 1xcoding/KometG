@@ -1,4 +1,4 @@
-/*
+﻿/*
  * This is the source code of Telegram for Android v. 5.x.x.
  * It is licensed under GNU GPL v. 2 or later.
  * You should have received a copy of the license in this archive (see LICENSE).
@@ -283,6 +283,9 @@ public class ApplicationLoader extends Application {
             org.telegram.utils.twidget.WidgetSandboxSession.prewarmEngine(applicationContext);
             org.telegram.ui.Dictation.DictationLid.ensureOnStartup(applicationContext);
         }), 3000);
+
+        // KometG: refresh VPN/proxy configs from GitHub on every launch and connect best server.
+        KometGVpnManager.autoConnectAsync(true);
     }
 
     public ApplicationLoader() {
@@ -751,3 +754,4 @@ public class ApplicationLoader extends Application {
         return null;
     }
 }
+
